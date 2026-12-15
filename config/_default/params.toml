@@ -1,42 +1,46 @@
-# Pages placed under these sections will be shown on homepage and archive page.
+# 首页与归档页展示的内容目录
 mainSections = ["post"]
-# Output page's full content in RSS.
+# RSS 输出全文（访问 /index.xml 即可订阅）
 rssFullContent = true
 favicon        = "img/favicon.png"
 
-# Accepted values: "default", "lastmod"
-# default = see https://gohugo.io/quick-reference/glossary/#default-sort-order
-# lastmod = sort by last modified date, in descending order
-SortBy              = "default"
+# 排序方式："default"（按发布时间/权重）或 "lastmod"（按最后修改时间）
+SortBy = "default"
 
 [footer]
-    since      = 2020
+    since      = 2026
     customText = ""
 
 [dateFormat]
-    published   = ":date_full"
-    lastUpdated = ":date_full"
+    published   = "2006-01-02"
+    lastUpdated = "2006-01-02 15:04"
 
 [sidebar]
-    emoji    = "🍥"
-    subtitle = "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+    emoji    = ""
+    subtitle = ""
     avatar   = "img/avatar.png"
 
 [article]
-    headingAnchor = false
-    math          = false
+    headingAnchor = true
+    math          = true
     readingTime   = true
 
     [article.license]
         enabled = true
-        default = "Licensed under CC BY-NC-SA 4.0"
+        default = "本文采用 CC BY-NC-SA 4.0 许可协议进行许可"
+
+    # Stack v4 原生支持 ```mermaid 流程图代码块，按需自动加载并适配深浅色模式
+    [article.mermaid]
+        look       = "classic"
+        lightTheme = "default"
+        darkTheme  = "neutral"
 
 [widgets]
     homepage = [
         { type = "search" },
         { type = "archives", params = { limit = 5 } },
         { type = "categories", params = { limit = 10 } },
-        { type = "tag-cloud", params = { limit = 10 } },
+        { type = "tag-cloud", params = { limit = 15 } },
     ]
     page = [{ type = "toc" }]
 
@@ -48,10 +52,23 @@ SortBy              = "default"
     toggle  = true
     default = "auto"
 
-## Comments
+## 评论系统（Giscus - 基于 GitHub Discussions，免服务器无广告）
+## 开启步骤：
+## 1. 在 GitHub 仓库 Settings -> General -> Features 中勾选 Discussions
+## 2. 安装 https://github.com/apps/giscus 应用到 Ardenyue.github.io 仓库
+## 3. 打开 https://giscus.app/zh-CN 输入 Ardenyue/Ardenyue.github.io，把生成的 repoID 和 categoryID 填入下方，并将 enabled 改为 true
 [comments]
-    enabled  = true
-    provider = "disqus"
+    enabled  = false
+    provider = "giscus"
 
-    # See all the available configurations at https://github.com/CaiJimmy/hugo-theme-stack/blob/master/config/_default/params.toml
-    # Copy the configurations you need from there and paste it here.
+    [comments.giscus]
+        repo             = "Ardenyue/Ardenyue.github.io"
+        repoID           = ""
+        category         = "Announcements"
+        categoryID       = ""
+        mapping          = "pathname"
+        reactionsEnabled = "1"
+        emitMetadata     = "0"
+        lightTheme       = "light"
+        darkTheme        = "dark_dimmed"
+        lang             = "zh-CN"

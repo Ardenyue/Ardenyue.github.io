@@ -1,24 +1,18 @@
-# Configure main menu and social menu
-#[[main]]
-#identifier = "home"
-#name = "Home"
-#url = "/"
-#[main.params]
-#icon = "home"
-#newtab = true
+# 左侧边栏底部的社交与订阅图标
+# 主导航菜单由 content/page/*/index.md 中的 menu.main 自动生成
 
 [[social]]
     identifier = "github"
     name       = "GitHub"
-    url        = "https://github.com/CaiJimmy/hugo-theme-stack"
+    url        = "https://github.com/Ardenyue"
 
     [social.params]
         icon = "brand-github"
 
 [[social]]
-    identifier = "twitter"
-    name       = "Twitter"
-    url        = "https://twitter.com"
+    identifier = "rss"
+    name       = "RSS 订阅"
+    url        = "/index.xml"
 
     [social.params]
-        icon = "brand-twitter"
+        icon = "rss"

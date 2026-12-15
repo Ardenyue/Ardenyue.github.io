@@ -1,33 +1,27 @@
 ---
-title: Links
+title: "友链"
+slug: "links"
 links:
   - title: GitHub
-    description: GitHub is the world's largest software development platform.
+    description: 全球最大的开源代码托管与开发者社区。
     website: https://github.com
     image: https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
 menu:
-    main: 
-        weight: 4
+    main:
+        weight: 8
         params:
             icon: link
-
-comments: false
+toc: false
+comments: true
 ---
 
-To use this feature, add `links` section to frontmatter.
+欢迎互换友链！如果你想添加友链，可以通过评论区或 GitHub 与我联系。
 
-This page's frontmatter:
+**本站信息：**
 
 ```yaml
-links:
-  - title: GitHub
-    description: GitHub is the world's largest software development platform.
-    website: https://github.com
-    image: https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
-  - title: TypeScript
-    description: TypeScript is a typed superset of JavaScript that compiles to plain JavaScript.
-    website: https://www.typescriptlang.org
-    image: ts-logo-128.jpg
+title: 栖原月的博客
+description: 个人笔记、指南与随笔
+website: https://ardenyue.github.io/
+image: https://ardenyue.github.io/img/avatar.png
 ```
-
-`image` field accepts both local and external images.
