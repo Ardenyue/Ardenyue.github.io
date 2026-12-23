@@ -2,24 +2,23 @@
 title: "项目"
 description: "做过的小项目、开源仓库与实践作品记录"
 slug: "projects"
-date: 2026-12-15
+date: 2026-12-23
 links:
   - title: 栖原月的博客 (Ardenyue.github.io)
-    description: 基于 Hugo & Stack 主题搭建的个人博客，配合 GitHub Actions 自动构建部署。
+    description: 基于 Hugo 与 Stack 主题构建的个人独立博客，支持深浅色切换、全文检索与云端自动部署。
     website: https://github.com/Ardenyue/Ardenyue.github.io
-    image: https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
+    image: /img/avatar.png
 menu:
     main:
         weight: 4
         params:
             icon: code
+toc: false
 comments: false
 ---
 
-这里整理我做过的一些小项目、实验代码和开源仓库。
+这里归档我折腾过的小项目、实验代码与长期维护的作品。
 
-> 提示：可以在本页顶部的 `links` 字段里继续添加项目卡片，也可以在下方按分类补充详细介绍与截图。
+## 持续维护中
 
-## 进行中 / 维护中
-
-- **个人知识库与技术博客**：持续沉淀学习笔记、技术指南与日常思考。
+- **个人博客与知识库**：记录技术实践中的排错经验、体系化的学习笔记，以及日常阅读与思考。

@@ -1,11 +1,8 @@
 name: Update theme
 
-# Controls when the workflow will run
+# 仅保留手动触发（避免每日机器人自动提交刷屏或引起本地推送冲突）
+# 如需升级主题：打开 GitHub 仓库顶部 Actions -> 左侧 Update theme -> 右侧点击 Run workflow 即可
 on:
-  schedule:
-    # Update theme automatically everyday at 00:00 UTC
-    - cron: "0 0 * * *"
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
 jobs:
@@ -13,10 +10,8 @@ jobs:
     runs-on: ubuntu-latest
 
     permissions:
-      # Give the default GITHUB_TOKEN write permission to commit and push the
-      # added or changed files to the repository.
       contents: write
-    
+
     steps:
       - uses: actions/checkout@v7
 

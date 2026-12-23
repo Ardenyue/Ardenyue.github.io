@@ -1,5 +1,6 @@
 # 首页与归档页展示的内容目录
-mainSections = ["post"]
+mainSections   = ["post"]
+description    = "栖原月的个人博客 — 记录技术实践、学习笔记与日常思考"
 # RSS 输出全文（访问 /index.xml 即可订阅）
 rssFullContent = true
 favicon        = "img/favicon.png"

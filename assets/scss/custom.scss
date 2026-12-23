@@ -1,3 +1,201 @@
-/*
-    You can add your own custom styles here.
-*/
+/* ==========================================================================
+   栖原月的博客 · 自定义中文排版、时间轴与移动端深度适配样式
+   说明：Stack 主题根字号为 62.5%，即 1rem = 10px，1.6rem = 16px
+   ========================================================================== */
+
+:root {
+    --base-font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    --article-font-family: var(--base-font-family);
+    --code-font-family: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, "PingFang SC", monospace;
+}
+
+/* 1. 头像微光质感与平滑过渡 */
+.sidebar header .site-avatar .site-logo {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.sidebar header .site-avatar .site-logo:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+}
+
+/* 2. 桌面端导航精简与笔记本小屏防溢出 */
+@media (min-width: 1024px) {
+    /* 桌面端右侧栏顶部已有搜索框，隐藏左栏重复的「搜索」项；手机/平板端自动保留 */
+    #main-menu li:has(a[href$="/search/"]) {
+        display: none;
+    }
+}
+
+@media (min-width: 768px) and (max-height: 820px) {
+    /* 13/14 寸笔记本屏幕紧凑间距，避免左侧边栏出现纵向滚动条 */
+    .left-sidebar {
+        gap: 1.6rem;
+    }
+    #main-menu {
+        gap: 1.4rem;
+    }
+}
+
+/* 3. 中文正文阅读排版优化 */
+.article-content {
+    line-height: 1.85;
+    letter-spacing: 0.015em;
+    overflow-wrap: break-word;
+    word-break: normal;
+
+    p {
+        margin: 1.2em 0;
+    }
+
+    /* 行内代码更柔和清晰 */
+    code:not(pre code) {
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.9em;
+    }
+
+    /* 防止长公式、宽表格、横向流程图在窄屏撑破页面 */
+    .katex-display {
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+        padding: 0.6rem 0.2rem;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .mermaid {
+        text-align: center;
+        overflow-x: auto;
+        max-width: 100%;
+
+        svg {
+            max-width: 100% !important;
+            height: auto !important;
+        }
+    }
+}
+
+/* 4. 「碎碎念 (/memos/)」纯 Markdown 自动渲染为时间轴样式 */
+.main-article:has(.article-title a[href$="/memos/"]) .article-content {
+    h3 {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        font-size: 1.45rem;
+        font-weight: 600;
+        color: var(--accent-color);
+        margin: 2.4rem 0 0.8rem 0;
+        padding-left: 2.2rem;
+        border-inline-start: none;
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: 0.3rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(128, 128, 128, 0.16);
+        }
+    }
+
+    h3 + p,
+    h3 + ul,
+    h3 + blockquote {
+        margin-top: 0;
+        margin-left: 0.75rem;
+        padding: 0.4rem 0 1.4rem 1.8rem;
+        border-left: 2px solid var(--card-separator-color);
+    }
+}
+
+/* 5. 手机端深度适配（<= 767px） */
+@media (max-width: 767px) {
+    /* 手机顶部导航栏紧凑清爽，增大汉堡菜单触控热区 */
+    .sidebar header {
+        padding-top: 0.4rem;
+        padding-bottom: 0.4rem;
+
+        .site-avatar {
+            width: 5.2rem;
+            height: 5.2rem;
+        }
+
+        .site-name {
+            font-size: 1.9rem;
+        }
+    }
+
+    #toggle-menu {
+        padding: 0.8rem;
+    }
+
+    /* 手机展开菜单增大手指点击区域，防止误触 */
+    #main-menu li a {
+        padding: 0.8rem 0.6rem;
+        font-size: 1.55rem;
+    }
+
+    /* 首页文章卡片封面图比例适中，避免一屏只看到图片看不到标题 */
+    .article-list article .article-image img {
+        max-height: 18.5rem;
+        object-fit: cover;
+    }
+
+    /* 手机端正文黄金字号 16px，适度收窄卡片左右留白以增加每行汉字容量 */
+    .main-article .article-header,
+    .main-article .article-content,
+    .main-article .article-footer {
+        padding-left: 1.8rem;
+        padding-right: 1.8rem;
+    }
+
+    .article-header .article-title {
+        font-size: 2.15rem;
+        line-height: 1.4;
+    }
+
+    .article-content {
+        font-size: 1.6rem;
+        line-height: 1.8;
+
+        /* 手机端长链接自动折行，绝不出现左右晃动页面的横向滚动条 */
+        a {
+            overflow-wrap: anywhere;
+        }
+
+        /* 手机端代码块紧凑平滑横滑 */
+        .highlight,
+        pre {
+            font-size: 1.35rem;
+            line-height: 1.55;
+            border-radius: 6px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        h2 {
+            font-size: 1.9rem;
+        }
+
+        h3 {
+            font-size: 1.7rem;
+        }
+    }
+
+    /* 项目与友链卡片在手机窄屏下紧凑对齐 */
+    .article-list--compact.links article a {
+        padding: 1.4rem 1.6rem;
+        gap: 1.2rem;
+    }
+}
